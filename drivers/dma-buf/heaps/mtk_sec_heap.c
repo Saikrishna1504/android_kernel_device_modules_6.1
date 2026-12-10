@@ -39,9 +39,9 @@
 	  ~__GFP_RECLAIM) |                                                    \
 	 __GFP_COMP)
 
-static gfp_t order_flags[] = { HIGH_ORDER_GFP, MID_ORDER_GFP, LOW_ORDER_GFP };
+static gfp_t order_flags[] = { HIGH_ORDER_GFP, MID_ORDER_GFP };
 
-int orders[3] = { 9, 4, 0 };
+int orders[] = { 9, 4 };
 #define NUM_ORDERS ARRAY_SIZE(orders)
 struct dmabuf_page_pool *pools[NUM_ORDERS];
 
@@ -366,7 +366,7 @@ static int page_base_free_v2(struct secure_heap_page *sec_heap,
 		uint32_t idx_2m, idx, offset;
 
 		i = 0;
-		while (pmm_msg[i]) {
+		while (i < PMM_MSG_ENTRIES_PER_PAGE && pmm_msg[i]) {
 			idx_2m = (pmm_msg[i] & 0xffffff) >> 9; // 2MB -> 21bit = 12bit(page) + 9bit
 			idx = idx_2m / 32; // bitmap layout: 0 ~ 31bit, one bit -> one 2MB block
 			offset = idx_2m % 32; // offset is the 2MB block which this page included.
