@@ -3297,6 +3297,14 @@ _mtk_crtc_wb_addon_module_connect(
 		!state->prop_val[CRTC_PROP_OUTPUT_ENABLE])
 		return;
 
+	if (mtk_crtc->sec_on) {
+		state->prop_val[CRTC_PROP_OUTPUT_ENABLE] = 0;
+		mtk_crtc_release_output_buffer_fence_by_idx(crtc,
+			mtk_get_session_id(crtc),
+			(unsigned int)state->prop_val[CRTC_PROP_OUTPUT_FENCE_IDX]);
+		return;
+	}
+
 	to_info = mtk_crtc_get_total_overhead(mtk_crtc);
 	if (state->prop_val[CRTC_PROP_OUTPUT_SCENARIO] == 0)
 		scn = WDMA_WRITE_BACK_OVL;
